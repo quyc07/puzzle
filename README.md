@@ -22,6 +22,34 @@ python3 -m http.server 8000
 npm test
 ```
 
+## 部署
+
+默认优先本机构建镜像并直传服务器，不经过镜像仓库：
+
+```bash
+DEPLOY_SERVER=<user>@<host> DEPLOY_REMOTE_DIR=<remote-dir> ./deploy.sh
+```
+
+脚本会从当前 `git HEAD` 构建 `linux/amd64` 镜像，用 `docker save | ssh | docker load` 传到服务器，把旧 `puzzle:latest` 备份成 `puzzle:backup-<时间戳>`，再执行 `docker compose up -d --force-recreate`，最后验证首页和静态资源返回 200。
+
+常用参数和环境变量：
+
+```bash
+./deploy.sh --allow-dirty       # 带上未提交改动，默认只用 HEAD
+./deploy.sh --no-verify         # 跳过部署后的 HTTP 验证
+DEPLOY_SERVER=<user>@<host> DEPLOY_REMOTE_DIR=<remote-dir> ./deploy.sh
+DEPLOY_TAG=20261213 ./deploy.sh
+```
+
+`DEPLOY_SERVER` 和 `DEPLOY_REMOTE_DIR` 需要由部署者通过环境变量提供，仓库内不保存真实主机和目录。镜像仓库通过 `DEPLOY_REGISTRY_IMAGE` 指定，只作为直传失败时的备选；也可用 `--registry` 强制走仓库，但服务器需先登录该私有仓库。
+
+回滚：在服务器上把旧备份 tag 重新指向 `puzzle:latest`，再 `docker compose up -d --force-recreate`：
+
+```bash
+ssh <user>@<host> 'docker images | grep puzzle'
+ssh <user>@<host> 'docker tag puzzle:backup-<时间戳> puzzle:latest && cd <remote-dir> && docker compose up -d --force-recreate'
+```
+
 ## 当前功能
 
 - 三角形、正方形、圆形、五角星、爱心、半圆六种迷宫轮廓
