@@ -7,6 +7,33 @@ const DIRECTIONS = [
 
 const keyOf = (row, col) => `${row},${col}`;
 
+const STAR_POINTS = Array.from({ length: 10 }, (_, index) => {
+  const radius = index % 2 === 0 ? 0.98 : 0.48;
+  const angle = -Math.PI / 2 + index * Math.PI / 5;
+  return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+});
+
+function pointInPolygon(x, y, points) {
+  let inside = false;
+  for (let index = 0, previous = points.length - 1; index < points.length; previous = index, index += 1) {
+    const { x: xi, y: yi } = points[index];
+    const { x: xj, y: yj } = points[previous];
+    const crosses = (yi > y) !== (yj > y);
+    if (crosses && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function isInsideHeart(x, y) {
+  const scale = 0.82;
+  const heartX = x / scale;
+  const heartY = -y / scale;
+  return (heartX * heartX + heartY * heartY - 1) ** 3
+    - heartX * heartX * heartY * heartY * heartY <= 0;
+}
+
 function mulberry32(seed) {
   let state = seed >>> 0;
   return () => {
@@ -34,6 +61,18 @@ function isInsideShape(shape, row, col, size) {
   if (shape === "triangle") {
     const progress = row / (size - 1);
     return Math.abs(col - center) <= progress * size / 2;
+  }
+
+  if (shape === "star") {
+    return pointInPolygon(x, y, STAR_POINTS);
+  }
+
+  if (shape === "heart") {
+    return isInsideHeart(x, y);
+  }
+
+  if (shape === "semicircle") {
+    return x * x + (y - 1) ** 2 <= 1 && y <= 1;
   }
 
   throw new Error(`Unsupported shape: ${shape}`);
@@ -335,7 +374,14 @@ export function mazeToSvg(maze, {
   const targetIsVisible = !fogVisibleKeys || fogVisibleKeys.has(maze.target.key);
   const targetLabel = targetLocked ? "锁定" : maze.goalMode === "center" ? "终点" : "出口";
   const targetColor = targetLocked ? "#9aa2a1" : "#ef8354";
-  const shapeLabels = { triangle: "三角形", square: "正方形", circle: "圆形" };
+  const shapeLabels = {
+    triangle: "三角形",
+    square: "正方形",
+    circle: "圆形",
+    star: "五角星",
+    heart: "爱心",
+    semicircle: "半圆",
+  };
   const goalModeLabels = { center: "中心终点", through: "贯穿出口" };
   const watermark = `随机种子 ${maze.seed} · ${shapeLabels[maze.shape]} · ${maze.size}×${maze.size} · ${goalModeLabels[maze.goalMode]} · V1`;
   const reproduction = JSON.stringify({

@@ -4,7 +4,7 @@ import test from "node:test";
 import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "../src/maze.js";
 
 test("all supported shapes and difficulties produce valid mazes", () => {
-  for (const shape of ["triangle", "square", "circle"]) {
+  for (const shape of ["triangle", "square", "circle", "star", "heart", "semicircle"]) {
     for (const size of [15, 23, 31]) {
       for (const goalMode of ["center", "through"]) {
         for (const seed of [0, 1, 42, 0xffffffff]) {
@@ -30,6 +30,19 @@ test("all supported shapes and difficulties produce valid mazes", () => {
         }
       }
     }
+  }
+});
+
+test("SVG watermark names the new shapes", () => {
+  const labels = {
+    star: "五角星",
+    heart: "爱心",
+    semicircle: "半圆",
+  };
+
+  for (const [shape, label] of Object.entries(labels)) {
+    const maze = generateMaze({ shape, size: 15, seed: 21 });
+    assert.match(mazeToSvg(maze), new RegExp(`随机种子 21 · ${label} ·`));
   }
 });
 
