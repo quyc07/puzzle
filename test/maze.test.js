@@ -3,6 +3,29 @@ import test from "node:test";
 
 import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "../src/maze.js";
 
+const DIRECTION_DELTAS = {
+  N: [-1, 0],
+  E: [0, 1],
+  S: [1, 0],
+  W: [0, -1],
+};
+
+function assertExteriorOpening(maze, cell, directionName, label) {
+  const [dr, dc] = DIRECTION_DELTAS[directionName];
+  let row = cell.row + dr;
+  let col = cell.col + dc;
+
+  while (row >= 0 && row < maze.size && col >= 0 && col < maze.size) {
+    assert.equal(
+      maze.cells.has(`${row},${col}`),
+      false,
+      `${label} opening ${directionName} must not point into a pocket at ${row},${col}`,
+    );
+    row += dr;
+    col += dc;
+  }
+}
+
 test("all supported shapes and difficulties produce valid mazes", () => {
   for (const shape of ["triangle", "square", "circle", "star", "heart", "semicircle"]) {
     for (const size of [15, 23, 31]) {
@@ -31,6 +54,25 @@ test("all supported shapes and difficulties produce valid mazes", () => {
       }
     }
   }
+});
+
+test("center-mode entrances open toward the outside of the shape", () => {
+  for (const shape of ["triangle", "square", "circle", "star", "heart", "semicircle"]) {
+    for (const size of [15, 23, 31]) {
+      for (const seed of [0, 1, 10, 42]) {
+        const maze = generateMaze({ shape, size, seed, goalMode: "center" });
+        assertExteriorOpening(maze, maze.entrance, maze.entranceDirection, `${shape}/${size}/${seed}`);
+      }
+    }
+  }
+});
+
+test("star center entrance does not point into an interior notch", () => {
+  const maze = generateMaze({ shape: "star", size: 15, seed: 10, goalMode: "center" });
+
+  assert.equal(maze.entrance.key, "11,6");
+  assert.equal(maze.entranceDirection, "S");
+  assertExteriorOpening(maze, maze.entrance, maze.entranceDirection, "star/15/10");
 });
 
 test("SVG watermark names the new shapes", () => {

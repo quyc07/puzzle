@@ -168,13 +168,36 @@ function outsideDirections(cell, cells) {
   ));
 }
 
-function chooseCenterEntrance(target, cells) {
+function exteriorOpenings(cell, cells, size) {
+  return outsideDirections(cell, cells).filter((direction) => {
+    let row = cell.row + direction.dr;
+    let col = cell.col + direction.dc;
+    while (row >= 0 && row < size && col >= 0 && col < size) {
+      if (cells.has(keyOf(row, col))) {
+        return false;
+      }
+      row += direction.dr;
+      col += direction.dc;
+    }
+    return true;
+  });
+}
+
+function chooseCenterEntrance(target, cells, size) {
   const { distances } = distancesFrom(target, cells);
-  const boundaryCells = [...cells.values()].filter((cell) => outsideDirections(cell, cells).length > 0);
-  const entrance = boundaryCells.reduce((best, cell) => (
-    !best || distances.get(cell.key) > distances.get(best.key) ? cell : best
-  ), null);
-  const opening = outsideDirections(entrance, cells)[0];
+  const boundaryCells = [...cells.values()]
+    .map((cell) => ({ cell, openings: exteriorOpenings(cell, cells, size) }))
+    .filter(({ openings }) => openings.length > 0);
+  const entrance = boundaryCells.reduce((best, candidate) => (
+    !best || (distances.get(candidate.cell.key) ?? -1) > (distances.get(best.cell.key) ?? -1)
+      ? candidate
+      : best
+  ), null).cell;
+  const opening = exteriorOpenings(entrance, cells, size).reduce((best, direction) => {
+    const outward = (entrance.row - target.row) * direction.dr
+      + (entrance.col - target.col) * direction.dc;
+    return !best || outward > best.outward ? { direction, outward } : best;
+  }, null).direction;
 
   entrance.walls[opening.name] = false;
   return { entrance, entranceDirection: opening.name };
@@ -243,7 +266,7 @@ export function generateMaze({
   const start = goalMode === "center" ? center : cells.values().next().value;
   carveMaze(cells, start, mulberry32(normalizedSeed));
   const endpoints = goalMode === "center"
-    ? { ...chooseCenterEntrance(start, cells), target: start, targetDirection: null }
+    ? { ...chooseCenterEntrance(start, cells, size), target: start, targetDirection: null }
     : (() => {
       const { entrance, entranceDirection, exit, exitDirection } = chooseEndpoints(cells);
       return { entrance, entranceDirection, target: exit, targetDirection: exitDirection };
