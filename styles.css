@@ -10,6 +10,15 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -506,26 +515,51 @@ button:disabled {
 .preview-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.move-controls {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 7px;
+}
+
+.move-controls-label {
+  color: #586465;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
 .direction-pad {
   display: grid;
-  grid-template-columns: repeat(3, 40px);
-  grid-template-areas:
-    ". up ."
-    "left down right";
-  gap: 4px;
+  grid-template-columns: repeat(4, 58px);
+  grid-template-rows: 58px;
+  grid-template-areas: "left up down right";
+  gap: 7px;
 }
 
 .direction-pad button {
-  min-height: 40px;
+  width: 100%;
+  min-height: 58px;
   padding: 0;
   border-color: #c9c5bc;
+  border-radius: 12px;
   background: #fffdf8;
   color: #172326;
-  font-size: 1.1rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.direction-pad button:hover:not(:disabled) {
+  border-color: #2a7f78;
+  background: #eaf4f1;
+}
+
+.direction-pad button:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .direction-pad [data-direction="N"] {
@@ -670,15 +704,23 @@ button:disabled {
     margin-bottom: 6px;
   }
 
-  .preview-footer {
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
+  .move-controls {
+    justify-items: center;
+    gap: 5px;
   }
 
   .direction-pad {
-    grid-template-columns: repeat(4, 40px);
-    grid-template-areas: "left up down right";
+    width: min(100%, 269px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 6px;
+  }
+
+  .direction-pad button {
+    min-height: 0;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    font-size: 1.65rem;
   }
 
   .preview-panel.is-playing .preview-heading,
@@ -749,19 +791,20 @@ button:disabled {
 
   .preview-panel.is-playing .direction-pad {
     width: 100%;
-    grid-template-columns: repeat(4, minmax(58px, 72px));
+    grid-template-columns: repeat(4, clamp(64px, 17vw, 74px));
+    grid-template-rows: auto;
     justify-content: center;
     gap: 8px;
   }
 
   .preview-panel.is-playing .direction-pad button {
-    min-height: 64px;
+    min-height: 0;
     padding: 0;
     border-color: #9fb0ae;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #edf5f3;
     box-shadow: 0 5px 14px rgba(23, 35, 38, 0.12);
-    font-size: 1.65rem;
+    font-size: 1.8rem;
   }
 }
 
