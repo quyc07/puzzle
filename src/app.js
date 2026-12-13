@@ -52,6 +52,9 @@ const fogLegend = document.querySelector("#fog-legend");
 const celebrationBanner = document.querySelector("#celebration-banner");
 const celebrationTitle = document.querySelector("#celebration-title");
 const fireworksLayer = document.querySelector("#fireworks-layer");
+const settingsLock = document.querySelector("#settings-lock");
+const mazeAnnouncer = document.querySelector("#maze-announcer");
+const settingControls = [...form.querySelectorAll("input, button")];
 
 const FIREWORK_EMOJIS = ["🎉", "🎊", "✨", "⭐", "🏆", "🧭", "🎈", "💫"];
 
@@ -97,7 +100,7 @@ function updatePlayUI() {
   const isFogMode = playState?.gameMode === "fog";
 
   if (isAborted) {
-    playStatus.textContent = "本次挑战已终止";
+    playStatus.textContent = "本次挑战已结束";
     playHint.textContent = `保留了 ${playState.moves} 步的成绩，可以重新开始或换个模式`;
   } else if (isTimeAttack) {
     playStatus.textContent = isFailed ? "超时了！" : isCompleted ? "限时通关！" : isActive ? "与时间赛跑" : "准备计时挑战";
@@ -120,10 +123,10 @@ function updatePlayUI() {
       ? `你用 ${playState.moves} 步走出了迷雾`
       : isActive ? "附近与走过的区域会保持可见" : "从入口出发，在迷雾中寻找目标";
   } else {
-    playStatus.textContent = isCompleted ? "漂亮，通关了！" : isActive ? "闯关进行中" : "准备闯关";
+    playStatus.textContent = isCompleted ? "漂亮，通关了！" : isActive ? "闯关进行中" : "准备出发";
     playHint.textContent = isCompleted
       ? `你用 ${playState.moves} 步抵达目标`
-      : isActive ? "使用方向键、WASD 或下方按钮移动" : "从入口出发，找到橙色目标";
+      : isActive ? "使用方向键、WASD 或下方按钮移动" : "从入口走到陶土色目标";
   }
   timeLabel.textContent = isTimeAttack ? "剩余" : "时间";
   timeDisplay.textContent = formatTime(isTimeAttack ? remainingTime(playState) : elapsedTime());
@@ -140,6 +143,11 @@ function updatePlayUI() {
   gameModeInputs.forEach((input) => {
     input.disabled = isActive;
   });
+  settingControls.forEach((control) => {
+    control.disabled = isActive || (control === centerGoalInput && selectedGameMode() === "treasure");
+  });
+  form.classList.toggle("is-locked", isActive);
+  settingsLock.hidden = !isActive;
   preview.classList.toggle("is-playing", isActive);
   previewPanel.classList.toggle("is-playing", isActive);
   document.body.classList.toggle("is-playing", isActive);
@@ -211,6 +219,8 @@ function generate() {
   });
   resetPlay();
   render();
+  const validation = validateMaze(maze);
+  mazeAnnouncer.textContent = `已生成${shapeNames[maze.shape]}迷宫，${selectedValue("difficulty") === "easy" ? "简单" : selectedValue("difficulty") === "medium" ? "中等" : "困难"}难度，${goalModeNames[maze.goalMode]}，正确路线 ${validation.solutionLength} 步。`;
 }
 
 function startPlay() {
@@ -224,6 +234,7 @@ function startPlay() {
   playState.path = [maze.entrance];
   timerId = window.setInterval(tickPlay, 100);
   render();
+  preview.focus({ preventScroll: true });
   if (window.matchMedia("(max-width: 520px)").matches) {
     window.requestAnimationFrame(() => previewPanel.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
@@ -403,6 +414,7 @@ preview.addEventListener("pointerdown", (event) => {
     return;
   }
   swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  preview.setPointerCapture?.(event.pointerId);
 });
 
 preview.addEventListener("pointerup", (event) => {
@@ -411,17 +423,25 @@ preview.addEventListener("pointerup", (event) => {
   }
   const direction = directionFromSwipe(swipeStart, { x: event.clientX, y: event.clientY });
   swipeStart = undefined;
+  preview.releasePointerCapture?.(event.pointerId);
   if (direction) {
     event.preventDefault();
     movePlayer(direction);
   }
 });
 
-preview.addEventListener("pointercancel", () => {
+preview.addEventListener("pointercancel", (event) => {
+  preview.releasePointerCapture?.(event.pointerId);
   swipeStart = undefined;
 });
 
 window.addEventListener("keydown", (event) => {
+  if (playState.active && event.key === "Escape") {
+    event.preventDefault();
+    stopPlay();
+    return;
+  }
+
   const directions = {
     ArrowUp: "N",
     ArrowRight: "E",
@@ -433,7 +453,9 @@ window.addEventListener("keydown", (event) => {
     a: "W",
   };
   const direction = directions[event.key] ?? directions[event.key.toLowerCase()];
-  if (direction && playState.active) {
+  const isTyping = event.target instanceof HTMLElement
+    && (event.target.matches("input, textarea, select") || event.target.isContentEditable);
+  if (direction && playState.active && !isTyping && !event.metaKey && !event.ctrlKey && !event.altKey) {
     event.preventDefault();
     movePlayer(direction);
   }
