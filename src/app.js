@@ -151,6 +151,9 @@ function updatePlayUI() {
   preview.classList.toggle("is-playing", isActive);
   previewPanel.classList.toggle("is-playing", isActive);
   document.body.classList.toggle("is-playing", isActive);
+  if (isActive) {
+    window.requestAnimationFrame(fitMazeToStage);
+  }
 }
 
 function stopTimer() {
@@ -206,6 +209,29 @@ function render() {
   treasureLegend.hidden = !isTreasureMode;
   fogLegend.hidden = !isFogMode;
   updatePlayUI();
+}
+
+// 闯关时按迷宫容器的可用宽高动态取最大尺寸，保证既不超出屏幕也不被裁切
+function fitMazeToStage() {
+  if (!playState?.active) {
+    return;
+  }
+  const svg = preview.querySelector("svg");
+  if (!svg?.viewBox?.baseVal?.height) {
+    return;
+  }
+  const style = window.getComputedStyle(preview);
+  const availableWidth =
+    preview.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const availableHeight =
+    preview.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  if (availableWidth <= 0 || availableHeight <= 0) {
+    return;
+  }
+  const ratio = svg.viewBox.baseVal.width / svg.viewBox.baseVal.height;
+  const width = Math.floor(Math.min(availableWidth, availableHeight * ratio));
+  svg.style.width = `${width}px`;
+  svg.style.height = `${Math.floor(width / ratio)}px`;
 }
 
 function generate() {
@@ -470,5 +496,9 @@ downloadButton.addEventListener("click", () => {
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 });
+
+new ResizeObserver(() => fitMazeToStage()).observe(preview);
+window.addEventListener("resize", () => fitMazeToStage());
+window.visualViewport?.addEventListener("resize", () => fitMazeToStage());
 
 generate();
