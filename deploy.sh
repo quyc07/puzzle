@@ -74,7 +74,7 @@ else
   git archive HEAD | tar -xf - -C "$BUILD_DIR"
 fi
 
-echo "==> 构建 amd64 镜像 $IMAGE:deploy-amd64（标签 $TAG）"
+echo "==> 构建 amd64 镜像 $IMAGE:deploy-amd64（标签 ${TAG}）"
 if docker buildx version >/dev/null 2>&1; then
   docker buildx build --platform linux/amd64 --load -t "$IMAGE:deploy-amd64" "$BUILD_DIR"
 else
@@ -131,7 +131,7 @@ elif ! deploy_direct; then
 fi
 
 if [[ "$SKIP_VERIFY" -eq 1 ]]; then
-  echo "==> 已部署 $TAG，跳过验证"
+  echo "==> 已部署 ${TAG}，跳过验证"
   exit 0
 fi
 
@@ -162,4 +162,4 @@ echo "线上 HTML $live_hash"
 [[ "$local_hash" == "$live_hash" ]] || { echo "线上 HTML 与构建内容不一致。" >&2; exit 1; }
 
 ssh $SSH_OPTS "$SERVER" "docker ps --filter name='$IMAGE' --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'"
-echo "==> 部署完成：$URL（$TAG）"
+echo "==> 部署完成：${URL}（${TAG}）"
