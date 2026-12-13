@@ -1496,6 +1496,59 @@ kbd {
   }
 }
 
+@media (min-width: 521px) {
+  body.is-playing {
+    overflow: hidden;
+  }
+
+  body.is-playing::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(244, 241, 232, 0.76);
+    backdrop-filter: blur(3px);
+  }
+
+  .preview-panel.is-playing {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    width: min(92vw, 880px);
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 20px 22px;
+    overflow: auto;
+    box-shadow: 0 26px 80px rgba(29, 43, 40, 0.18);
+  }
+
+  .preview-panel.is-playing .game-heading,
+  .preview-panel.is-playing .game-mode-picker,
+  .preview-panel.is-playing .stage-topline,
+  .preview-panel.is-playing .legend,
+  .preview-panel.is-playing .keyboard-hint {
+    display: none;
+  }
+
+  .preview-panel.is-playing .play-toolbar {
+    padding-top: 0;
+  }
+
+  .preview-panel.is-playing .maze-stage {
+    margin-top: 12px;
+  }
+
+  .preview-panel.is-playing .maze-preview svg {
+    width: min(100%, 600px);
+    max-height: min(58dvh, 560px);
+  }
+
+  .preview-panel.is-playing .preview-footer {
+    gap: 10px;
+  }
+}
+
 @media (max-width: 380px) {
   h1 {
     font-size: 2.2rem;

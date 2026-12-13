@@ -1,4 +1,4 @@
-import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=6";
+import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=7";
 import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=16";
 
 const shapeNames = {
@@ -235,9 +235,6 @@ function startPlay() {
   timerId = window.setInterval(tickPlay, 100);
   render();
   preview.focus({ preventScroll: true });
-  if (window.matchMedia("(max-width: 520px)").matches) {
-    window.requestAnimationFrame(() => previewPanel.scrollIntoView({ behavior: "smooth", block: "start" }));
-  }
 }
 
 function tickPlay() {
