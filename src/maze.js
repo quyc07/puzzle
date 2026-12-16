@@ -71,8 +71,8 @@ function isInsideShape(shape, row, col, size) {
     return isInsideHeart(x, y);
   }
 
-  if (shape === "semicircle") {
-    return x * x + (y - 1) ** 2 <= 1 && y <= 1;
+  if (shape === "diamond") {
+    return Math.abs(x) + Math.abs(y) <= 0.9;
   }
 
   throw new Error(`Unsupported shape: ${shape}`);
@@ -403,7 +403,7 @@ export function mazeToSvg(maze, {
     circle: "圆形",
     star: "五角星",
     heart: "爱心",
-    semicircle: "半圆",
+    diamond: "菱形",
   };
   const goalModeLabels = { center: "中心终点", through: "贯穿出口" };
   const watermark = `随机种子 ${maze.seed} · ${shapeLabels[maze.shape]} · ${maze.size}×${maze.size} · ${goalModeLabels[maze.goalMode]} · V1`;

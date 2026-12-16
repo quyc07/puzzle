@@ -1,5 +1,5 @@
 import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=7";
-import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=16";
+import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=18";
 
 const shapeNames = {
   triangle: "三角形",
@@ -7,7 +7,7 @@ const shapeNames = {
   circle: "圆形",
   star: "五角星",
   heart: "爱心",
-  semicircle: "半圆",
+  diamond: "菱形",
 };
 
 const difficultySizes = {

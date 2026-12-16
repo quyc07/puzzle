@@ -27,7 +27,7 @@ function assertExteriorOpening(maze, cell, directionName, label) {
 }
 
 test("all supported shapes and difficulties produce valid mazes", () => {
-  for (const shape of ["triangle", "square", "circle", "star", "heart", "semicircle"]) {
+  for (const shape of ["triangle", "square", "circle", "star", "heart", "diamond"]) {
     for (const size of [15, 23, 31]) {
       for (const goalMode of ["center", "through"]) {
         for (const seed of [0, 1, 42, 0xffffffff]) {
@@ -57,7 +57,7 @@ test("all supported shapes and difficulties produce valid mazes", () => {
 });
 
 test("center-mode entrances open toward the outside of the shape", () => {
-  for (const shape of ["triangle", "square", "circle", "star", "heart", "semicircle"]) {
+  for (const shape of ["triangle", "square", "circle", "star", "heart", "diamond"]) {
     for (const size of [15, 23, 31]) {
       for (const seed of [0, 1, 10, 42]) {
         const maze = generateMaze({ shape, size, seed, goalMode: "center" });
@@ -75,11 +75,22 @@ test("star center entrance does not point into an interior notch", () => {
   assertExteriorOpening(maze, maze.entrance, maze.entranceDirection, "star/15/10");
 });
 
+test("diamond shape has four points and narrows toward the edges", () => {
+  const maze = generateMaze({ shape: "diamond", size: 23, seed: 10, goalMode: "center" });
+
+  for (const key of ["1,11", "11,1", "21,11", "11,21"]) {
+    assert.equal(maze.cells.has(key), true, `diamond must include ${key}`);
+  }
+  for (const key of ["0,11", "11,0", "22,11", "11,22", "0,0"]) {
+    assert.equal(maze.cells.has(key), false, `diamond must exclude ${key}`);
+  }
+});
+
 test("SVG watermark names the new shapes", () => {
   const labels = {
     star: "五角星",
     heart: "爱心",
-    semicircle: "半圆",
+    diamond: "菱形",
   };
 
   for (const [shape, label] of Object.entries(labels)) {
