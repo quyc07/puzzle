@@ -336,7 +336,7 @@ fieldset {
 
 .shape-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -419,6 +419,19 @@ fieldset {
   border-bottom-color: var(--accent);
 }
 
+.shape-icon.inverted-triangle {
+  width: 0;
+  height: 0;
+  border-top: 30px solid var(--ink);
+  border-right: 17px solid transparent;
+  border-left: 17px solid transparent;
+  background: transparent;
+}
+
+.shape-option:has(input:checked) .shape-icon.inverted-triangle {
+  border-top-color: var(--accent);
+}
+
 .shape-icon.star {
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
@@ -430,6 +443,12 @@ fieldset {
 
 .shape-icon.diamond {
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.shape-icon.rectangle {
+  width: 34px;
+  height: 20px;
+  border-radius: 2px;
 }
 
 .control-grid {
@@ -757,6 +776,10 @@ button.wide {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.6;
+}
+
+.mobile-generate-button {
+  display: none;
 }
 
 .settings-lock {
@@ -1216,7 +1239,7 @@ kbd {
   }
 
   .shape-options {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 
   .control-grid {
@@ -1277,8 +1300,12 @@ kbd {
     padding: 20px;
   }
 
+  .control-panel .actions {
+    display: none;
+  }
+
   .shape-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .control-grid {
@@ -1313,6 +1340,16 @@ kbd {
 
   .preview-panel {
     padding: 18px;
+  }
+
+  .mobile-generate-button {
+    display: flex;
+    min-height: 44px;
+    margin: 10px 0 8px;
+  }
+
+  .preview-panel.is-playing .mobile-generate-button {
+    display: none;
   }
 
   .game-heading {

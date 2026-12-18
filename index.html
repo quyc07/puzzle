@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta name="description" content="三角形、正方形、圆形、五角星、爱心和菱形迷宫，经典、取宝、计时、迷雾四种模式在线闯关" />
+    <meta name="description" content="三角形、倒三角、正方形、圆形、五角星、爱心、菱形和长方形迷宫，经典、取宝、计时、迷雾四种模式在线闯关" />
     <meta name="theme-color" content="#f4f1e8" />
     <title>形状迷宫 · 每张迷宫只有一个答案</title>
-    <link rel="stylesheet" href="./styles.css?v=29" />
+    <link rel="stylesheet" href="./styles.css?v=32" />
   </head>
   <body>
     <a class="skip-link" href="#game-panel">跳到闯关区</a>
@@ -36,7 +36,7 @@
             <p class="intro-lede">选一个轮廓，定下终点。剩下的，就交给方向感。</p>
           </div>
           <dl class="intro-facts" aria-label="迷宫特色">
-            <div><dt>轮廓</dt><dd>6 种</dd></div>
+            <div><dt>轮廓</dt><dd>8 种</dd></div>
             <div><dt>玩法</dt><dd>4 种</dd></div>
             <div><dt>组合</dt><dd>∞</dd></div>
           </dl>
@@ -62,6 +62,11 @@
                     <strong>三角形</strong>
                   </label>
                   <label class="shape-option">
+                    <input type="radio" name="shape" value="invertedTriangle" />
+                    <span class="shape-icon inverted-triangle" aria-hidden="true"></span>
+                    <strong>倒三角</strong>
+                  </label>
+                  <label class="shape-option">
                     <input type="radio" name="shape" value="square" />
                     <span class="shape-icon square" aria-hidden="true"></span>
                     <strong>正方形</strong>
@@ -85,6 +90,11 @@
                     <input type="radio" name="shape" value="diamond" />
                     <span class="shape-icon diamond" aria-hidden="true"></span>
                     <strong>菱形</strong>
+                  </label>
+                  <label class="shape-option">
+                    <input type="radio" name="shape" value="rectangle" />
+                    <span class="shape-icon rectangle" aria-hidden="true"></span>
+                    <strong>长方形</strong>
                   </label>
                 </div>
               </fieldset>
@@ -201,6 +211,16 @@
                 <span>MAZE BOARD</span>
                 <span class="touch-hint">在迷宫上滑动移动</span>
               </div>
+              <button
+                type="submit"
+                form="maze-form"
+                class="primary generate-button mobile-generate-button"
+              >
+                <span>生成新迷宫</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11M11 5l5 5-5 5" />
+                </svg>
+              </button>
               <div id="maze-preview" class="maze-preview" tabindex="-1" aria-label="迷宫闯关画面"></div>
             </div>
 
@@ -240,6 +260,6 @@
       <span class="celebrate-emoji" aria-hidden="true">🎉</span>
     </div>
 
-    <script type="module" src="./src/app.js?v=31"></script>
+    <script type="module" src="./src/app.js?v=34"></script>
   </body>
 </html>

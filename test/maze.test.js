@@ -27,7 +27,7 @@ function assertExteriorOpening(maze, cell, directionName, label) {
 }
 
 test("all supported shapes and difficulties produce valid mazes", () => {
-  for (const shape of ["triangle", "square", "circle", "star", "heart", "diamond"]) {
+  for (const shape of ["triangle", "invertedTriangle", "square", "circle", "star", "heart", "diamond", "rectangle"]) {
     for (const size of [15, 23, 31]) {
       for (const goalMode of ["center", "through"]) {
         for (const seed of [0, 1, 42, 0xffffffff]) {
@@ -57,7 +57,7 @@ test("all supported shapes and difficulties produce valid mazes", () => {
 });
 
 test("center-mode entrances open toward the outside of the shape", () => {
-  for (const shape of ["triangle", "square", "circle", "star", "heart", "diamond"]) {
+  for (const shape of ["triangle", "invertedTriangle", "square", "circle", "star", "heart", "diamond", "rectangle"]) {
     for (const size of [15, 23, 31]) {
       for (const seed of [0, 1, 10, 42]) {
         const maze = generateMaze({ shape, size, seed, goalMode: "center" });
@@ -86,11 +86,40 @@ test("diamond shape has four points and narrows toward the edges", () => {
   }
 });
 
+test("inverted triangle is widest at the top and ends in one point", () => {
+  const maze = generateMaze({ shape: "invertedTriangle", size: 23, seed: 10, goalMode: "through" });
+
+  for (const key of ["0,0", "0,22", "22,11"]) {
+    assert.equal(maze.cells.has(key), true, `inverted triangle must include ${key}`);
+  }
+  for (const key of ["22,10", "22,12"]) {
+    assert.equal(maze.cells.has(key), false, `inverted triangle must exclude ${key}`);
+  }
+});
+
+test("rectangle shape is wider than it is tall", () => {
+  const maze = generateMaze({ shape: "rectangle", size: 23, seed: 10, goalMode: "center" });
+  const rows = [...maze.cells.values()].map((cell) => cell.row);
+  const cols = [...maze.cells.values()].map((cell) => cell.col);
+  const width = Math.max(...cols) - Math.min(...cols) + 1;
+  const height = Math.max(...rows) - Math.min(...rows) + 1;
+
+  assert.equal(width, 21);
+  assert.equal(height, 13);
+  assert.ok(width > height);
+  for (const key of ["5,1", "5,21", "17,1", "17,21"]) {
+    assert.equal(maze.cells.has(key), true, `rectangle must include ${key}`);
+  }
+  assert.equal(maze.cells.has("4,11"), false);
+});
+
 test("SVG watermark names the new shapes", () => {
   const labels = {
     star: "五角星",
     heart: "爱心",
     diamond: "菱形",
+    rectangle: "长方形",
+    invertedTriangle: "倒三角",
   };
 
   for (const [shape, label] of Object.entries(labels)) {
@@ -178,7 +207,7 @@ test("treasure escape has paths to the center and then the exit", () => {
   assert.equal(toExit[0], maze.center);
   assert.equal(toExit.at(-1), maze.target);
   assert.match(svg, /id="maze-treasure"/);
-  assert.match(svg, />锁定<\/text>/);
+  assert.match(svg, />出口<\/text>/);
 });
 
 test("SVG labels the selected goal mode", () => {

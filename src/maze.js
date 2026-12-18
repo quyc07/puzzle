@@ -63,6 +63,11 @@ function isInsideShape(shape, row, col, size) {
     return Math.abs(col - center) <= progress * size / 2;
   }
 
+  if (shape === "invertedTriangle") {
+    const progress = 1 - row / (size - 1);
+    return Math.abs(col - center) <= progress * size / 2;
+  }
+
   if (shape === "star") {
     return pointInPolygon(x, y, STAR_POINTS);
   }
@@ -73,6 +78,10 @@ function isInsideShape(shape, row, col, size) {
 
   if (shape === "diamond") {
     return Math.abs(x) + Math.abs(y) <= 0.9;
+  }
+
+  if (shape === "rectangle") {
+    return Math.abs(x) <= 0.95 && Math.abs(y) <= 0.58;
   }
 
   throw new Error(`Unsupported shape: ${shape}`);
@@ -395,15 +404,17 @@ export function mazeToSvg(maze, {
   const player = playerPath.length > 0 ? centerOf(playerPath.at(-1)) : null;
   const treasure = treasureCell ? centerOf(treasureCell) : null;
   const targetIsVisible = !fogVisibleKeys || fogVisibleKeys.has(maze.target.key);
-  const targetLabel = targetLocked ? "锁定" : maze.goalMode === "center" ? "终点" : "出口";
+  const targetLabel = maze.goalMode === "center" ? "终点" : "出口";
   const targetColor = targetLocked ? "#9aa2a1" : "#ef8354";
   const shapeLabels = {
     triangle: "三角形",
+    invertedTriangle: "倒三角",
     square: "正方形",
     circle: "圆形",
     star: "五角星",
     heart: "爱心",
     diamond: "菱形",
+    rectangle: "长方形",
   };
   const goalModeLabels = { center: "中心终点", through: "贯穿出口" };
   const watermark = `随机种子 ${maze.seed} · ${shapeLabels[maze.shape]} · ${maze.size}×${maze.size} · ${goalModeLabels[maze.goalMode]} · V1`;
