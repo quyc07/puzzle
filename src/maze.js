@@ -87,6 +87,45 @@ function isInsideShape(shape, row, col, size) {
   throw new Error(`Unsupported shape: ${shape}`);
 }
 
+function connectedComponents(cells) {
+  const seen = new Set();
+  const components = [];
+
+  for (const cell of cells.values()) {
+    if (seen.has(cell.key)) {
+      continue;
+    }
+    const component = [cell];
+    seen.add(cell.key);
+    for (let index = 0; index < component.length; index += 1) {
+      const current = component[index];
+      for (const direction of DIRECTIONS) {
+        const neighbor = cells.get(keyOf(current.row + direction.dr, current.col + direction.dc));
+        if (neighbor && !seen.has(neighbor.key)) {
+          seen.add(neighbor.key);
+          component.push(neighbor);
+        }
+      }
+    }
+    components.push(component);
+  }
+
+  return components;
+}
+
+// 五角星这类凹形轮廓的尖角可能只剩孤立单格，只保留最大连通块，
+// 否则 carveMaze 只会挖通起点所在的那一块，迷宫会出现无法抵达的格子
+function largestComponent(cells) {
+  const components = connectedComponents(cells);
+  if (components.length <= 1) {
+    return cells;
+  }
+  const largest = components.reduce((best, component) => (
+    component.length > best.length ? component : best
+  ));
+  return new Map(largest.map((cell) => [cell.key, cell]));
+}
+
 function createCells(shape, size) {
   const cells = new Map();
   for (let row = 0; row < size; row += 1) {
@@ -102,7 +141,7 @@ function createCells(shape, size) {
       }
     }
   }
-  return cells;
+  return largestComponent(cells);
 }
 
 function neighborsOf(cell, cells) {

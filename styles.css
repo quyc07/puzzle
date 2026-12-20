@@ -394,12 +394,16 @@ fieldset {
   display: block;
   width: 30px;
   height: 30px;
-  background: var(--ink);
-  transition: background-color 160ms ease;
+  background: var(--shape-fill, var(--ink));
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
+/* 选中态只换颜色变量，不能直接写 background：
+   三角形靠透明边框画出来，被填上背景会变成实心方块 */
 .shape-option:has(input:checked) .shape-icon {
-  background: var(--accent);
+  --shape-fill: var(--accent);
 }
 
 .shape-icon.circle {
@@ -410,26 +414,18 @@ fieldset {
   width: 0;
   height: 0;
   border-right: 17px solid transparent;
-  border-bottom: 30px solid var(--ink);
+  border-bottom: 30px solid var(--shape-fill, var(--ink));
   border-left: 17px solid transparent;
   background: transparent;
-}
-
-.shape-option:has(input:checked) .shape-icon.triangle {
-  border-bottom-color: var(--accent);
 }
 
 .shape-icon.inverted-triangle {
   width: 0;
   height: 0;
-  border-top: 30px solid var(--ink);
+  border-top: 30px solid var(--shape-fill, var(--ink));
   border-right: 17px solid transparent;
   border-left: 17px solid transparent;
   background: transparent;
-}
-
-.shape-option:has(input:checked) .shape-icon.inverted-triangle {
-  border-top-color: var(--accent);
 }
 
 .shape-icon.star {
@@ -609,37 +605,6 @@ fieldset {
   padding: 2px 0 18px;
 }
 
-.seed-row {
-  display: grid;
-  gap: 7px;
-}
-
-.seed-row > label {
-  color: var(--ink-soft);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.seed-row > div {
-  display: flex;
-  gap: 7px;
-}
-
-.seed-row input {
-  min-width: 0;
-  flex: 1;
-  padding: 10px 11px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.seed-row input:focus {
-  border-color: var(--accent);
-}
-
 .toggle-row {
   display: flex;
   align-items: center;
@@ -750,10 +715,6 @@ button:active:not(:disabled) {
 button:disabled {
   cursor: not-allowed;
   opacity: 0.42;
-}
-
-button.wide {
-  width: 100%;
 }
 
 .actions {

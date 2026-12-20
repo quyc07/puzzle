@@ -8,22 +8,23 @@
 
 ## 目录结构
 
-- `index.html`：页面结构，包含形状、难度、目标、种子和四种游戏模式的控件。
+- `index.html`：页面结构，包含形状、难度、目标和四种游戏模式的控件。
 - `styles.css`：全部样式，含响应式布局、闯关状态、迷雾和庆祝动画。
-- `src/maze.js`：迷宫核心。形状判定、种子随机、DFS 挖路、入口/出口选择、BFS 解路径、校验和 SVG 输出。
+- `src/maze.js`：迷宫核心。形状判定（含只保留最大连通块）、种子随机、DFS 挖路、入口/出口选择、BFS 解路径、校验和 SVG 输出。
 - `src/game.js`：与 DOM 无关的玩法逻辑。计时上限、剩余时间、迷雾可见范围、滑动手势方向。
 - `src/app.js`：浏览器入口。读取控件、维护 `maze` / `playState`、渲染 SVG、处理键盘/按钮/滑动输入和庆祝效果。
 - `test/`：`node:test` 测试，直接导入 `src/*.js`，不依赖浏览器或构建工具。
+- `scripts/check-versions.mjs`：校验 `index.html` 与 `src/app.js` 里的 `?v=N` 缓存版本号。
 - `Dockerfile`、`docker-compose.yml`：用 nginx 托管静态文件，容器监听 80 端口。
 - `deploy.sh`：本地构建 `linux/amd64` 镜像并直传服务器的部署脚本。
-- `package.json`：只定义 `start` 和 `test` 两个脚本，没有依赖。
+- `package.json`：只定义 `start`、`test`、`check:versions` 三个脚本，没有依赖。
 
 ## 核心概念
 
 - 形状：`triangle`、`invertedTriangle`、`square`、`circle`、`star`、`heart`、`diamond`、`rectangle`，由 `isInsideShape` 决定网格中哪些格子属于迷宫。
 - 尺寸：`generateMaze` 接受 7–61 的整数。界面难度映射为简单 15、中等 23、困难 31。
 - 目标模式：`goalMode: "center"` 从外部入口走到图形中心；`"through"` 从底部入口走到顶部出口。
-- 随机种子：`mulberry32` 生成可复现随机序列。相同形状、尺寸、种子和目标模式必须生成完全相同的迷宫。
+- 随机种子：`mulberry32` 生成可复现随机序列。相同形状、尺寸、种子和目标模式必须生成完全相同的迷宫。界面上没有种子输入、重现按钮和 SVG 下载入口，种子只由 `randomSeed()` 内部随机生成。
 - 生成算法：从起点做深度优先遍历，打通相邻格子的墙，得到连通且无环的完美迷宫。
 - 求解与校验：`findPath` / `solve` 用 BFS 求唯一路线；`validateMaze` 返回连通性、是否完美迷宫、边界开口数和路线长度。
 - SVG：`mazeToSvg` 负责墙体、入口、目标、玩家轨迹、正确路线、宝物、迷雾和水印。水印与 `<metadata>` 中写入版本、种子、形状、尺寸和目标模式，用于复现。
@@ -34,8 +35,9 @@
 无需 `npm install`，项目没有依赖。
 
 ```bash
-npm start        # 等价于 python3 -m http.server 8000
-npm test         # 等价于 node --test
+npm start          # 等价于 python3 -m http.server 8000
+npm test           # 等价于 node --test
+npm run check:versions  # 校验 ?v=N 缓存版本号，漏递增会报错
 ```
 
 启动后访问 `http://localhost:8000`。也可以直接用任意静态文件服务器托管仓库根目录。
@@ -45,8 +47,9 @@ npm test         # 等价于 node --test
 - 保持零依赖、无构建步骤、原生 ES Module 的形态，不要引入打包器或框架，除非任务明确要求。
 - 修改形状边界、入口选择或挖路算法后，跑 `npm test`。测试覆盖八种形状、三种难度、两种目标模式和多个种子。
 - 中心模式的入口必须真正通向图形外部，不能开进星形或爱心内部的凹槽；相关测试会检查这一点。
-- 修改 SVG 输出时注意保持 `<metadata>`、`data-maze-*` 属性和水印文本，否则会破坏复现能力。
-- `index.html` 用 `styles.css?v=N`、`src/app.js?v=N` 做缓存失效，`app.js` 的 import 也带版本号。改动对应资源后同步递增，避免线上仍加载旧文件。
+- 修改 SVG 输出时注意保持 `<metadata>`、`data-maze-*` 属性和水印文本，否则会丢失离线复现信息。
+- `index.html` 用 `styles.css?v=N`、`src/app.js?v=N` 做缓存失效，`app.js` 的 import 也带版本号。改动对应资源后同步递增，避免线上仍加载旧文件；改完跑 `npm run check:versions` 确认没有漏递增。
+- 生成前会丢弃轮廓里的孤立格（只保留最大连通块），因为星形尖角会留下无法抵达的单格。不要恢复这些格子，否则迷宫会不连通。
 - 界面文案是中文；新增控件时同时考虑桌面键盘、方向按钮和移动端滑动/触屏。
 - 不要为了修一个形状而破坏其他形状；优先在 `isInsideShape` 和入口选择处做通用修正。
 

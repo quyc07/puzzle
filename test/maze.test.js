@@ -56,6 +56,41 @@ test("all supported shapes and difficulties produce valid mazes", () => {
   }
 });
 
+test("every supported size yields a single connected maze", () => {
+  for (const shape of ["triangle", "invertedTriangle", "square", "circle", "star", "heart", "diamond", "rectangle"]) {
+    for (let size = 7; size <= 61; size += 2) {
+      const maze = generateMaze({ shape, size, seed: 1, goalMode: "center" });
+      const validation = validateMaze(maze);
+
+      assert.equal(validation.connected, true, `${shape}/${size} must be connected`);
+      assert.equal(validation.perfect, true, `${shape}/${size} must have one solution`);
+      assert.equal(validation.boundaryOpenings, 1, `${shape}/${size} must have one opening`);
+    }
+  }
+});
+
+test("star tips that become isolated cells are dropped instead of breaking the maze", () => {
+  // size 11 / 39 / 49 的星形尖角会留下孤立单格，曾经让 through 模式直接抛错
+  for (const size of [11, 39, 49]) {
+    for (const seed of [0, 1]) {
+      const centerMaze = generateMaze({ shape: "star", size, seed, goalMode: "center" });
+      const throughMaze = generateMaze({ shape: "star", size, seed, goalMode: "through" });
+
+      assert.equal(validateMaze(centerMaze).connected, true, `star/${size}/${seed} center must be connected`);
+      assert.equal(validateMaze(throughMaze).connected, true, `star/${size}/${seed} through must be connected`);
+      assert.equal(validateMaze(throughMaze).boundaryOpenings, 2);
+      assert.equal(throughMaze.solution[0], throughMaze.entrance);
+      assert.equal(throughMaze.solution.at(-1), throughMaze.target);
+      assert.ok(throughMaze.solution.length > 1);
+    }
+  }
+
+  // 每个格子都要能被走到，不能留下孤立格
+  const maze = generateMaze({ shape: "star", size: 11, seed: 1, goalMode: "through" });
+  assert.equal(validateMaze(maze).connected, true);
+  assert.equal(maze.cells.size, 40);
+});
+
 test("center-mode entrances open toward the outside of the shape", () => {
   for (const shape of ["triangle", "invertedTriangle", "square", "circle", "star", "heart", "diamond", "rectangle"]) {
     for (const size of [15, 23, 31]) {

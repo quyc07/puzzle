@@ -1,5 +1,5 @@
-import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=7";
-import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=21";
+import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=9";
+import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=22";
 
 const shapeNames = {
   triangle: "三角形",
@@ -33,9 +33,7 @@ const gameModeNames = {
 const form = document.querySelector("#maze-form");
 const preview = document.querySelector("#maze-preview");
 const previewPanel = document.querySelector(".preview-panel");
-const seedInput = document.querySelector("#seed");
 const solutionInput = document.querySelector("#show-solution");
-const downloadButton = document.querySelector("#download-svg");
 const stats = document.querySelector("#maze-stats");
 const playButton = document.querySelector("#start-play");
 const stopButton = document.querySelector("#stop-play");
@@ -207,7 +205,6 @@ function render() {
   });
   const validation = validateMaze(maze);
   stats.textContent = `${shapeNames[maze.shape]} · ${gameModeNames[playState.gameMode]} · ${goalModeNames[maze.goalMode]} · ${validation.solutionLength} 步`;
-  downloadButton.disabled = false;
   treasureLegend.hidden = !isTreasureMode;
   fogLegend.hidden = !isFogMode;
   updatePlayUI();
@@ -237,13 +234,11 @@ function fitMazeToStage() {
 }
 
 function generate() {
-  const seed = seedInput.value ? Number(seedInput.value) : randomSeed();
-  seedInput.value = seed;
   maze = generateMaze({
     shape: selectedValue("shape"),
     size: difficultySizes[selectedValue("difficulty")],
     goalMode: selectedValue("goalMode"),
-    seed,
+    seed: randomSeed(),
   });
   resetPlay();
   render();
@@ -400,7 +395,6 @@ celebrationBanner.addEventListener("animationend", (event) => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  seedInput.value = randomSeed();
   generate();
 });
 
@@ -412,7 +406,6 @@ form.addEventListener("change", (event) => {
   }
 });
 
-document.querySelector("#reuse-seed").addEventListener("click", generate);
 playButton.addEventListener("click", startPlay);
 stopButton.addEventListener("click", stopPlay);
 
@@ -484,19 +477,6 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
     movePlayer(direction);
   }
-});
-
-downloadButton.addEventListener("click", () => {
-  const svg = mazeToSvg(maze, { showSolution: solutionInput.checked });
-  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `maze-${maze.shape}-${maze.seed}-watermarked.svg`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 0);
 });
 
 new ResizeObserver(() => fitMazeToStage()).observe(preview);
