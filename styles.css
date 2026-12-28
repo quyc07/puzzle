@@ -3629,6 +3629,223 @@ body.is-dragging-piece {
   }
 }
 
+/* ---------- 拼图移动端：地图吸顶贴近碎片，所有碎片一屏可点 ---------- */
+
+@media (max-width: 960px) {
+  .puzzle-workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .puzzle-side {
+    display: contents;
+  }
+
+  .puzzle-board-panel {
+    display: contents;
+  }
+
+  .puzzle-board-main {
+    order: 1;
+    min-width: 0;
+    padding: 16px 16px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .puzzle-board-main .section-index {
+    display: none;
+  }
+
+  .puzzle-board-main .puzzle-panel-head h2 {
+    margin-top: 0;
+  }
+
+  .puzzle-board-footer {
+    order: 3;
+    margin-top: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .puzzle-tray-card {
+    order: 2;
+    min-height: 0;
+  }
+
+  .puzzle-settings-card {
+    order: 4;
+  }
+
+  .puzzle-tray-card,
+  .puzzle-settings-card {
+    min-width: 0;
+  }
+
+  .piece-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
+  }
+
+  .puzzle-piece {
+    min-height: 82px;
+    padding: 6px 5px 5px;
+  }
+
+  .piece-shape {
+    min-height: 46px;
+  }
+
+  .piece-shape svg {
+    height: 48px;
+  }
+}
+
+@media (max-width: 960px) and (orientation: portrait) {
+  .puzzle-board-main {
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top));
+    z-index: 6;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding: 8px 0 6px;
+  }
+
+  .puzzle-intro {
+    gap: 4px;
+    padding: 8px 0 12px;
+  }
+
+  .puzzle-intro .kicker {
+    margin-bottom: 4px;
+  }
+
+  .puzzle-intro h1 {
+    font-size: clamp(1.45rem, 6.4vw, 1.85rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .puzzle-intro h1 br {
+    display: none;
+  }
+
+  .puzzle-intro .intro-lede {
+    display: none;
+  }
+
+  .puzzle-board-main {
+    top: max(6px, env(safe-area-inset-top));
+    padding: 11px 11px 10px;
+    border-radius: 16px;
+  }
+
+  .puzzle-board-main .puzzle-panel-head {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .puzzle-board-main .puzzle-panel-head h2 {
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+  }
+
+  .puzzle-progress-copy strong {
+    font-size: 1.05rem;
+  }
+
+  .puzzle-progress-copy small {
+    font-size: 0.58rem;
+  }
+
+  .puzzle-board-main .puzzle-stage-topline {
+    display: none;
+  }
+
+  .puzzle-board-main .map-frame {
+    margin-top: 8px;
+  }
+
+  .puzzle-board-footer {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .puzzle-tray-card,
+  .puzzle-settings-card {
+    padding: 11px 12px;
+    border-radius: 16px;
+  }
+
+  .puzzle-tray-head h2 {
+    font-size: 1.05rem;
+  }
+
+  .tray-count {
+    padding: 4px 8px;
+    font-size: 0.6rem;
+  }
+
+  .progress-track {
+    height: 5px;
+    margin: 8px 0;
+  }
+
+  .piece-tray {
+    gap: 6px;
+    padding: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .puzzle-piece {
+    min-height: 72px;
+    gap: 1px;
+    padding: 5px 4px 4px;
+    border-radius: 10px;
+  }
+
+  .piece-shape {
+    min-height: 38px;
+  }
+
+  .piece-shape svg {
+    height: 40px;
+  }
+
+  .piece-number,
+  .piece-meta {
+    font-size: 0.5rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 380px) {
+  .piece-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .puzzle-piece {
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 340px) {
+  .piece-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

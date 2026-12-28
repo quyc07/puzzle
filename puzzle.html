@@ -7,7 +7,7 @@
     <meta name="description" content="世界地图拼图：沿国界自由切分地图，主要国家保持完整，把散落的碎片拖回地图边框，拼出一张完整的世界地图。" />
     <meta name="theme-color" content="#f4f1e8" />
     <title>世界地图拼图 · 把世界一块块拼回来</title>
-    <link rel="stylesheet" href="./styles.css?v=36" />
+    <link rel="stylesheet" href="./styles.css?v=37" />
   </head>
   <body class="puzzle-page">
     <a class="skip-link" href="#puzzle-board">跳到拼图区</a>
@@ -50,56 +50,58 @@
 
         <section class="puzzle-workspace" aria-label="世界地图拼图工作台">
           <section id="puzzle-board" class="puzzle-board-panel" aria-labelledby="board-title">
-            <div class="puzzle-panel-head">
-              <div>
-                <p class="section-index">01 / 地图边框</p>
-                <h2 id="board-title">把碎片放回这里</h2>
-              </div>
-              <div class="puzzle-progress-copy" aria-live="polite">
-                <strong id="puzzle-progress-text">0 / 12</strong>
-                <small>已归位</small>
-              </div>
-            </div>
-
-            <div class="puzzle-stage-topline">
-              <span>WORLD ATLAS · 1000 × 500</span>
-              <span id="puzzle-stage-hint">拖动碎片到地图框内</span>
-            </div>
-
-            <div id="map-frame" class="map-frame">
-              <div class="map-canvas">
-                <svg
-                  id="world-board"
-                  viewBox="0 0 1000 500"
-                  role="img"
-                  aria-label="世界地图拼图底板"
-                >
-                  <defs>
-                    <radialGradient id="ocean-fill" cx="50%" cy="42%" r="72%">
-                      <stop offset="0" stop-color="#eff6f4" />
-                      <stop offset="1" stop-color="#d9e8e4" />
-                    </radialGradient>
-                  </defs>
-                  <rect class="map-ocean" width="1000" height="500" fill="url(#ocean-fill)" />
-                  <g class="map-grid" aria-hidden="true">
-                    <path d="M125 0v500M250 0v500M375 0v500M500 0v500M625 0v500M750 0v500M875 0v500" />
-                    <path d="M0 83h1000M0 167h1000M0 333h1000M0 417h1000" />
-                    <path class="map-equator" d="M0 250h1000" />
-                  </g>
-                  <g id="map-ghost" class="map-ghost" aria-hidden="true"></g>
-                  <g id="map-placed" class="map-placed"></g>
-                  <g id="map-hint" class="map-target-hint" aria-hidden="true"></g>
-                </svg>
+            <div class="puzzle-board-main">
+              <div class="puzzle-panel-head">
+                <div>
+                  <p class="section-index">01 / 地图边框</p>
+                  <h2 id="board-title">把碎片放回这里</h2>
+                </div>
+                <div class="puzzle-progress-copy" aria-live="polite">
+                  <strong id="puzzle-progress-text">0 / 12</strong>
+                  <small>已归位</small>
+                </div>
               </div>
 
-              <div id="puzzle-complete" class="puzzle-complete" role="dialog" aria-modal="true" aria-labelledby="puzzle-complete-title" hidden>
-                <div class="puzzle-complete-card">
-                  <p class="section-index">COMPLETE · 地图完成</p>
-                  <h3 id="puzzle-complete-title">世界，拼回来了。</h3>
-                  <p id="puzzle-complete-copy"></p>
-                  <div class="puzzle-complete-actions">
-                    <button id="play-again" class="primary" type="button">再拼一张</button>
-                    <button id="close-complete" class="secondary" type="button">看看成品</button>
+              <div class="puzzle-stage-topline">
+                <span>WORLD ATLAS · 1000 × 500</span>
+                <span id="puzzle-stage-hint">拖动碎片到地图框内</span>
+              </div>
+
+              <div id="map-frame" class="map-frame">
+                <div class="map-canvas">
+                  <svg
+                    id="world-board"
+                    viewBox="0 0 1000 500"
+                    role="img"
+                    aria-label="世界地图拼图底板"
+                  >
+                    <defs>
+                      <radialGradient id="ocean-fill" cx="50%" cy="42%" r="72%">
+                        <stop offset="0" stop-color="#eff6f4" />
+                        <stop offset="1" stop-color="#d9e8e4" />
+                      </radialGradient>
+                    </defs>
+                    <rect class="map-ocean" width="1000" height="500" fill="url(#ocean-fill)" />
+                    <g class="map-grid" aria-hidden="true">
+                      <path d="M125 0v500M250 0v500M375 0v500M500 0v500M625 0v500M750 0v500M875 0v500" />
+                      <path d="M0 83h1000M0 167h1000M0 333h1000M0 417h1000" />
+                      <path class="map-equator" d="M0 250h1000" />
+                    </g>
+                    <g id="map-ghost" class="map-ghost" aria-hidden="true"></g>
+                    <g id="map-placed" class="map-placed"></g>
+                    <g id="map-hint" class="map-target-hint" aria-hidden="true"></g>
+                  </svg>
+                </div>
+
+                <div id="puzzle-complete" class="puzzle-complete" role="dialog" aria-modal="true" aria-labelledby="puzzle-complete-title" hidden>
+                  <div class="puzzle-complete-card">
+                    <p class="section-index">COMPLETE · 地图完成</p>
+                    <h3 id="puzzle-complete-title">世界，拼回来了。</h3>
+                    <p id="puzzle-complete-copy"></p>
+                    <div class="puzzle-complete-actions">
+                      <button id="play-again" class="primary" type="button">再拼一张</button>
+                      <button id="close-complete" class="secondary" type="button">看看成品</button>
+                    </div>
                   </div>
                 </div>
               </div>
