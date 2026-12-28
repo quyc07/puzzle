@@ -33,7 +33,10 @@ const closeCompleteButton = document.querySelector("#close-complete");
 const announcer = document.querySelector("#puzzle-announcer");
 const confettiLayer = document.querySelector("#puzzle-confetti");
 
-const SNAP_TOLERANCE = 34;
+const MIN_SNAP_TOLERANCE = 34;
+const MIN_SNAP_PX = 18;
+const MAX_SNAP_TOLERANCE = 72;
+const TOUCH_LIFT = 48;
 
 let puzzle;
 let placed = new Set();
@@ -45,6 +48,7 @@ let hintTimerId = null;
 let wrongTimerId = null;
 let hints = 0;
 let drag = null;
+let autoScrollFrame = null;
 
 function randomSeed() {
   return Math.floor(Math.random() * 0xffffffff);
@@ -171,7 +175,18 @@ function clearTargetHint() {
   mapFrame.classList.remove("is-hinting");
 }
 
-function selectPiece(id, { force = false } = {}) {
+function revealMapIfNeeded() {
+  const rect = mapFrame.getBoundingClientRect();
+  const margin = 12;
+  if (rect.top >= margin && rect.bottom <= window.innerHeight - margin) {
+    return;
+  }
+  const top = Math.max(0, window.scrollY + rect.top - 12);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+}
+
+function selectPiece(id, { force = false, revealMap = false } = {}) {
   if (!id || placed.has(id)) {
     return;
   }
@@ -185,6 +200,9 @@ function selectPiece(id, { force = false } = {}) {
       "点击地图中的对应位置放置，或直接把它拖进去",
     );
     announcer.textContent = `已选中 ${piece.order + 1} 号碎片，请在地图中找到它的位置。`;
+    if (revealMap) {
+      revealMapIfNeeded();
+    }
   } else {
     setStatus("准备开始", "拖动碎片到地图，或点选碎片后点击地图放置");
     announcer.textContent = "已取消选择碎片。";
@@ -194,7 +212,11 @@ function selectPiece(id, { force = false } = {}) {
 function pointToMap(clientX, clientY) {
   const rect = boardSvg.getBoundingClientRect();
   if (
-    clientX < rect.left
+    clientX < 0
+    || clientX > window.innerWidth
+    || clientY < 0
+    || clientY > window.innerHeight
+    || clientX < rect.left
     || clientX > rect.right
     || clientY < rect.top
     || clientY > rect.bottom
@@ -205,6 +227,17 @@ function pointToMap(clientX, clientY) {
     x: ((clientX - rect.left) / rect.width) * puzzle.viewBox.width,
     y: ((clientY - rect.top) / rect.height) * puzzle.viewBox.height,
   };
+}
+
+function snapTolerance() {
+  const width = boardSvg.getBoundingClientRect().width;
+  if (!width) {
+    return MIN_SNAP_TOLERANCE;
+  }
+  return Math.min(
+    MAX_SNAP_TOLERANCE,
+    Math.max(MIN_SNAP_TOLERANCE, (MIN_SNAP_PX * puzzle.viewBox.width) / width),
+  );
 }
 
 function wrongPlacementFeedback() {
@@ -227,7 +260,7 @@ function attemptPlaceAt(pieceId, point) {
   if (!piece || placed.has(pieceId) || !point) {
     return false;
   }
-  if (!pieceContainsPoint(piece, point.x, point.y, SNAP_TOLERANCE)) {
+  if (!pieceContainsPoint(piece, point.x, point.y, snapTolerance())) {
     return false;
   }
   ensureTimerStarted();
@@ -376,8 +409,8 @@ function updateGhostPosition() {
     return;
   }
   drag.ghost.style.left = `${drag.x}px`;
-  drag.ghost.style.top = `${drag.y}px`;
-  const overBoard = Boolean(pointToMap(drag.x, drag.y));
+  drag.ghost.style.top = `${drag.y - drag.lift}px`;
+  const overBoard = Boolean(pointToMap(drag.x, drag.y - drag.lift));
   mapFrame.classList.toggle("is-drop-target", overBoard);
 }
 
@@ -388,11 +421,16 @@ function createDragGhost(piece) {
   const [minX, minY, maxX, maxY] = piece.bbox;
   const width = Math.max(12, maxX - minX);
   const height = Math.max(12, maxY - minY);
-  const maxWidth = 196;
-  const maxHeight = 148;
-  const scale = Math.min(maxWidth / width, maxHeight / height);
-  ghost.style.width = `${Math.max(44, width * scale)}px`;
-  ghost.style.height = `${Math.max(36, height * scale)}px`;
+  const boardRect = boardSvg.getBoundingClientRect();
+  const pxPerUnit = boardRect.width > 0 ? boardRect.width / puzzle.viewBox.width : 1;
+  let displayWidth = Math.max(12, width * pxPerUnit);
+  let displayHeight = Math.max(12, height * pxPerUnit);
+  const shrink = Math.min(1, 196 / displayWidth, 148 / displayHeight);
+  displayWidth *= shrink;
+  displayHeight *= shrink;
+  const grow = Math.max(1, 48 / displayWidth, 40 / displayHeight);
+  ghost.style.width = `${displayWidth * grow}px`;
+  ghost.style.height = `${displayHeight * grow}px`;
   document.body.append(ghost);
   return ghost;
 }
@@ -401,6 +439,7 @@ function finishDrag() {
   if (!drag) {
     return;
   }
+  stopAutoScroll();
   drag.button.removeEventListener("pointermove", handleDragMove);
   drag.button.removeEventListener("pointerup", handleDragEnd);
   drag.button.removeEventListener("pointercancel", handleDragCancel);
@@ -410,6 +449,46 @@ function finishDrag() {
   document.body.classList.remove("is-dragging-piece");
   mapFrame.classList.remove("is-drop-target");
   drag = null;
+}
+
+function stopAutoScroll() {
+  if (autoScrollFrame) {
+    window.cancelAnimationFrame(autoScrollFrame);
+    autoScrollFrame = null;
+  }
+}
+
+function startAutoScroll() {
+  if (autoScrollFrame) {
+    return;
+  }
+  const edge = 72;
+  const step = () => {
+    if (!drag?.active) {
+      autoScrollFrame = null;
+      return;
+    }
+    if (!pointToMap(drag.x, drag.y - drag.lift)) {
+      let delta = 0;
+      if (drag.y < edge) {
+        delta = -Math.ceil((edge - drag.y) / 2) - 4;
+      } else if (drag.y > window.innerHeight - edge) {
+        delta = Math.ceil((drag.y - (window.innerHeight - edge)) / 2) + 4;
+      }
+      if (delta !== 0) {
+        const before = window.scrollY;
+        window.scrollBy({
+          top: Math.min(40, Math.max(-40, delta)),
+          behavior: "instant",
+        });
+        if (window.scrollY !== before) {
+          updateGhostPosition();
+        }
+      }
+    }
+    autoScrollFrame = window.requestAnimationFrame(step);
+  };
+  autoScrollFrame = window.requestAnimationFrame(step);
 }
 
 function handleDragMove(event) {
@@ -427,9 +506,11 @@ function handleDragMove(event) {
     ensureTimerStarted();
     selectedId = drag.pieceId;
     updateStats();
+    drag.lift = drag.pointerType === "touch" ? TOUCH_LIFT : 0;
     drag.ghost = createDragGhost(pieceById(drag.pieceId));
     drag.button.classList.add("is-dragging-source");
     document.body.classList.add("is-dragging-piece");
+    startAutoScroll();
     setStatus(`正在移动 ${pieceById(drag.pieceId).order + 1} 号碎片`, "把它放到地图框内对应的位置");
   }
   event.preventDefault();
@@ -440,15 +521,15 @@ function handleDragEnd(event) {
   if (!drag || event.pointerId !== drag.pointerId) {
     return;
   }
-  const { pieceId, active, x, y } = drag;
+  const { pieceId, active, x, y, lift } = drag;
   const button = drag.button;
   finishDrag();
   if (!active) {
-    selectPiece(pieceId);
+    selectPiece(pieceId, { revealMap: true });
     return;
   }
   button.releasePointerCapture?.(event.pointerId);
-  const point = pointToMap(x, y);
+  const point = pointToMap(x, y - (active ? lift : 0));
   if (!point) {
     setStatus("还没放进地图边框", "把碎片拖进地图框内再松手");
     announcer.textContent = "碎片还没有放进地图边框。";
@@ -474,12 +555,14 @@ function startPiecePointer(event, piece, button) {
   button.setPointerCapture?.(event.pointerId);
   drag = {
     pointerId: event.pointerId,
+    pointerType: event.pointerType,
     pieceId: piece.id,
     button,
     startX: event.clientX,
     startY: event.clientY,
     x: event.clientX,
     y: event.clientY,
+    lift: 0,
     active: false,
     ghost: null,
   };
