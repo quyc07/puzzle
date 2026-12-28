@@ -2,7 +2,7 @@
 /**
  * 校验静态资源的缓存版本号（?v=N）。
  *
- * 1. `index.html` 与 `src/app.js` 里引用的本地 js/css 资源必须存在、必须带 `?v=N`，
+ * 1. 页面与入口脚本里引用的本地 js/css 资源必须存在、必须带 `?v=N`，
  *    且版本号是正整数；
  * 2. 相对 git HEAD 改动过的资源，它每一处引用上的版本号都必须已经递增。
  *
@@ -15,7 +15,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const REFERRERS = ["index.html", "src/app.js"];
+const REFERRERS = [
+  "index.html",
+  "maze.html",
+  "puzzle.html",
+  "src/app.js",
+  "src/puzzle-app.js",
+  "src/puzzle.js",
+];
 const VERSIONED_REF = /["'`]\.\/([\w./-]+\.(?:js|css))\?v=(\d+)["'`]/g;
 const PLAIN_REF = /["'`]\.\/([\w./-]+\.(?:js|css))["'`]/g;
 

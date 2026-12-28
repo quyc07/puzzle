@@ -4,252 +4,160 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta name="description" content="三角形、倒三角、正方形、圆形、五角星、爱心、菱形和长方形迷宫，经典、取宝、计时、迷雾四种模式在线闯关" />
+    <meta
+      name="description"
+      content="纸上漫游：一个零依赖的浏览器小游戏合集，包含八种轮廓的形状迷宫和沿国界自由切分的世界地图拼图。"
+    />
     <meta name="theme-color" content="#f4f1e8" />
-    <title>形状迷宫 · 每张迷宫只有一个答案</title>
-    <link rel="stylesheet" href="./styles.css?v=34" />
+    <title>纸上漫游 · 迷宫与世界地图拼图</title>
+    <link rel="stylesheet" href="./styles.css?v=35" />
   </head>
-  <body>
-    <a class="skip-link" href="#game-panel">跳到闯关区</a>
+  <body class="home-page">
+    <a class="skip-link" href="#games">跳到游戏选择</a>
 
-    <div class="app-shell">
+    <div class="app-shell home-shell">
       <header class="site-header">
-        <div class="brand" aria-label="形状迷宫">
+        <a class="brand" href="./index.html" aria-label="纸上漫游首页">
           <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-            <path d="M8 5v12h8v7h12V5H8Z" />
-            <path d="M14 11h4v6h4v9" />
-            <path d="M8 23h8v8" />
+            <circle cx="18" cy="18" r="10.5" />
+            <path d="M18 5.5l3 9.5 9.5 3-9.5 3-3 9.5-3-9.5L5.5 18l9.5-3 3-9.5Z" />
           </svg>
           <span>
-            <strong>形状迷宫</strong>
-            <small>SHAPE MAZE</small>
+            <strong>纸上漫游</strong>
+            <small>PAPER ATLAS</small>
           </span>
-        </div>
-        <p class="header-note"><span aria-hidden="true"></span>一条正确路线，四种走法</p>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="./index.html" aria-current="page">首页</a>
+          <a href="./maze.html">迷宫</a>
+          <a href="./puzzle.html">拼图</a>
+        </nav>
+        <p class="header-note"><span aria-hidden="true"></span>离线 · 零依赖</p>
       </header>
 
       <main>
-        <section class="intro" aria-labelledby="page-title">
-          <div class="intro-copy">
-            <p class="kicker">慢一点，找到那条唯一的路</p>
-            <h1 id="page-title">每张迷宫，<br /><em>只留一个答案。</em></h1>
-            <p class="intro-lede">选一个轮廓，定下终点。剩下的，就交给方向感。</p>
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="home-hero-copy">
+            <p class="kicker">PAPER ATLAS · 本地离线小游戏</p>
+            <h1 id="home-title">一张纸，<br /><em>两种漫游。</em></h1>
+            <p class="intro-lede home-lede">
+              走进只有唯一解的形状迷宫，或者沿着国界把世界地图一块块拼回完整。
+              不用登录，不必联网，打开浏览器就能慢慢玩。
+            </p>
+            <div class="home-hero-actions">
+              <a class="home-quick-link" href="./puzzle.html">
+                <span>直接拼世界</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+              </a>
+              <a class="home-quick-link is-quiet" href="./maze.html">
+                <span>挑一张迷宫</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+              </a>
+            </div>
           </div>
-          <dl class="intro-facts" aria-label="迷宫特色">
-            <div><dt>轮廓</dt><dd>8 种</dd></div>
-            <div><dt>玩法</dt><dd>4 种</dd></div>
-            <div><dt>组合</dt><dd>∞</dd></div>
-          </dl>
+
+          <div class="home-hero-art" aria-hidden="true">
+            <div class="atlas-card">
+              <div class="atlas-card-label">
+                <span>WORLD ATLAS</span>
+                <span>1000 × 500</span>
+              </div>
+              <img src="./assets/world-preview.svg?v=1" alt="" />
+              <span class="atlas-pin pin-one"></span>
+              <span class="atlas-pin pin-two"></span>
+              <span class="atlas-pin pin-three"></span>
+            </div>
+            <div class="atlas-stamp">LOCAL<br />ONLY</div>
+          </div>
         </section>
 
-        <section class="workspace">
-          <aside class="control-panel" aria-labelledby="setup-title">
-            <div class="panel-heading">
-              <div>
-                <p class="section-index">01 / 设置</p>
-                <h2 id="setup-title">选一张迷宫</h2>
-              </div>
-              <p class="panel-note">改动后即时生成</p>
+        <section id="games" class="game-choice" aria-labelledby="games-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-index">01 / 选择游戏</p>
+              <h2 id="games-title">今天想走哪条路？</h2>
             </div>
+            <p class="section-note">两个游戏，同一套安静的手感。</p>
+          </div>
 
-            <form id="maze-form">
-              <fieldset class="control-group shape-fieldset">
-                <legend>选择轮廓</legend>
-                <div class="shape-options">
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="triangle" />
-                    <span class="shape-icon triangle" aria-hidden="true"></span>
-                    <strong>三角形</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="invertedTriangle" />
-                    <span class="shape-icon inverted-triangle" aria-hidden="true"></span>
-                    <strong>倒三角</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="square" />
-                    <span class="shape-icon square" aria-hidden="true"></span>
-                    <strong>正方形</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="circle" checked />
-                    <span class="shape-icon circle" aria-hidden="true"></span>
-                    <strong>圆形</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="star" />
-                    <span class="shape-icon star" aria-hidden="true"></span>
-                    <strong>五角星</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="heart" />
-                    <span class="shape-icon heart" aria-hidden="true"></span>
-                    <strong>爱心</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="diamond" />
-                    <span class="shape-icon diamond" aria-hidden="true"></span>
-                    <strong>菱形</strong>
-                  </label>
-                  <label class="shape-option">
-                    <input type="radio" name="shape" value="rectangle" />
-                    <span class="shape-icon rectangle" aria-hidden="true"></span>
-                    <strong>长方形</strong>
-                  </label>
-                </div>
-              </fieldset>
-
-              <div class="control-grid">
-                <fieldset class="control-group">
-                  <legend>难度</legend>
-                  <div class="segmented-control">
-                    <label><input type="radio" name="difficulty" value="easy" checked /><span>简单</span></label>
-                    <label><input type="radio" name="difficulty" value="medium" /><span>中等</span></label>
-                    <label><input type="radio" name="difficulty" value="hard" /><span>困难</span></label>
-                  </div>
-                </fieldset>
-
-                <fieldset class="control-group">
-                  <legend>终点</legend>
-                  <div class="goal-options">
-                    <label>
-                      <input type="radio" name="goalMode" value="center" />
-                      <span><strong>中心</strong><small>走到图形中央</small></span>
-                    </label>
-                    <label>
-                      <input type="radio" name="goalMode" value="through" checked />
-                      <span><strong>贯穿</strong><small>从底部到顶部</small></span>
-                    </label>
-                  </div>
-                </fieldset>
+          <div class="game-cards">
+            <a class="game-card game-card-maze" href="./maze.html">
+              <div class="game-card-top">
+                <span class="game-card-index">01</span>
+                <span class="game-card-tag">SHAPE MAZE</span>
               </div>
-
-              <details class="advanced-settings">
-                <summary>
-                  <span>更多设置</span>
-                  <small>显示正确路线</small>
-                </summary>
-                <div class="advanced-body">
-                  <label class="toggle-row">
-                    <span>
-                      <strong>显示正确路线</strong>
-                      <small>用细线标出入口到目标的唯一路径</small>
-                    </span>
-                    <input id="show-solution" type="checkbox" role="switch" />
-                  </label>
-                </div>
-              </details>
-
-              <div class="actions">
-                <button type="submit" class="primary generate-button">
-                  <span>生成新迷宫</span>
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
-                </button>
+              <div class="game-card-visual">
+                <img src="./assets/maze-preview.svg?v=1" alt="形状迷宫示意图" />
               </div>
-              <p id="settings-lock" class="settings-lock" hidden>闯关进行中，迷宫设置已暂时锁定。</p>
-            </form>
-          </aside>
+              <div class="game-card-body">
+                <h3>形状迷宫</h3>
+                <p>挑选轮廓与终点，在只有一条正确路线的迷宫里慢慢走。经典、取宝、计时、迷雾，四种走法。</p>
+              </div>
+              <ul class="game-card-facts" aria-label="迷宫特色">
+                <li>8 种轮廓</li>
+                <li>4 种玩法</li>
+                <li>唯一解</li>
+              </ul>
+              <span class="game-card-cta">
+                进入迷宫
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+              </span>
+            </a>
 
-          <section id="game-panel" class="preview-panel" aria-labelledby="preview-title">
-            <div class="game-heading">
-              <div>
-                <p class="section-index">02 / 闯关</p>
-                <h2 id="preview-title">走进迷宫</h2>
+            <a class="game-card game-card-puzzle" href="./puzzle.html">
+              <div class="game-card-top">
+                <span class="game-card-index">02</span>
+                <span class="game-card-tag">WORLD MAP PUZZLE</span>
               </div>
-              <p id="maze-stats" aria-live="polite"></p>
-            </div>
+              <div class="game-card-visual game-card-visual-map">
+                <img src="./assets/world-preview.svg?v=1" alt="世界地图拼图示意图" />
+              </div>
+              <div class="game-card-body">
+                <h3>世界地图拼图</h3>
+                <p>每一刀都沿着国界切开，主要国家保持完整。把散落的碎片拖回地图边框，一块块拼回完整世界。</p>
+              </div>
+              <ul class="game-card-facts" aria-label="拼图特色">
+                <li>8 / 12 / 16 块</li>
+                <li>沿国界切分</li>
+                <li>拖拽复原</li>
+              </ul>
+              <span class="game-card-cta">
+                开始拼图
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+              </span>
+            </a>
+          </div>
+        </section>
 
-            <div class="play-toolbar">
-              <div class="game-mode-picker" role="radiogroup" aria-label="选择游戏模式">
-                <label>
-                  <input type="radio" name="gameMode" value="classic" checked />
-                  <span><strong>经典</strong><small>直达目标</small></span>
-                </label>
-                <label>
-                  <input type="radio" name="gameMode" value="treasure" />
-                  <span><strong>取宝</strong><small>先取宝再逃出</small></span>
-                </label>
-                <label>
-                  <input type="radio" name="gameMode" value="timeAttack" />
-                  <span><strong>计时</strong><small>撞墙扣 2 秒</small></span>
-                </label>
-                <label>
-                  <input type="radio" name="gameMode" value="fog" />
-                  <span><strong>迷雾</strong><small>探明附近区域</small></span>
-                </label>
-              </div>
-
-              <div class="play-summary">
-                <div class="play-state" aria-live="polite">
-                  <strong id="play-status">准备出发</strong>
-                  <small id="play-hint">从入口走到陶土色目标</small>
-                </div>
-                <div class="play-metrics" aria-label="闯关数据">
-                  <span><small id="time-label">时间</small><strong id="play-time">00:00</strong></span>
-                  <span><small>步数</small><strong id="play-moves">0</strong></span>
-                  <span><small>撞墙</small><strong id="play-collisions">0</strong></span>
-                </div>
-                <div class="play-actions">
-                  <button id="start-play" type="button" class="primary">开始闯关</button>
-                  <button id="stop-play" type="button" class="secondary" disabled>结束</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="maze-stage">
-              <div class="stage-topline">
-                <span>MAZE BOARD</span>
-                <span class="touch-hint">在迷宫上滑动移动</span>
-              </div>
-              <button
-                type="submit"
-                form="maze-form"
-                class="primary generate-button mobile-generate-button"
-              >
-                <span>生成新迷宫</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 10h11M11 5l5 5-5 5" />
-                </svg>
-              </button>
-              <div id="maze-preview" class="maze-preview" tabindex="-1" aria-label="迷宫闯关画面"></div>
-            </div>
-
-            <div class="preview-footer">
-              <div class="move-controls">
-                <span class="move-controls-label" aria-hidden="true">移动</span>
-                <div class="direction-pad" role="group" aria-label="移动方向">
-                  <button type="button" data-direction="W" aria-label="向左移动">←</button>
-                  <button type="button" data-direction="N" aria-label="向上移动">↑</button>
-                  <button type="button" data-direction="S" aria-label="向下移动">↓</button>
-                  <button type="button" data-direction="E" aria-label="向右移动">→</button>
-                </div>
-                <p class="keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></p>
-              </div>
-              <div class="legend">
-                <span><i class="entrance-dot"></i>入口</span>
-                <span><i class="goal-dot"></i>终点 / 出口</span>
-                <span id="treasure-legend" hidden><i class="treasure-dot"></i>中心宝物</span>
-                <span id="fog-legend" hidden><i class="fog-dot"></i>未探索区域</span>
-              </div>
-            </div>
-          </section>
+        <section class="home-notes" aria-label="游玩说明">
+          <article>
+            <span class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="8.5" /></svg>
+            </span>
+            <h3>打开就玩</h3>
+            <p>没有安装步骤和加载条，所有内容都在浏览器里即时生成。</p>
+          </article>
+          <article>
+            <span class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 17V7l7-3 7 3v10l-7 3-7-3Z" /><path d="M12 4v16" /></svg>
+            </span>
+            <h3>每次都不一样</h3>
+            <p>迷宫按随机种子生长，地图拼图也会沿国界重新组合，常玩常新。</p>
+          </article>
+          <article>
+            <span class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V6l7-3Z" /><path d="M9 12l2 2 4-4" /></svg>
+            </span>
+            <h3>数据留在本地</h3>
+            <p>不上传进度，不需要账号，断网也能继续把世界拼完。</p>
+          </article>
         </section>
       </main>
 
       <footer class="site-footer">
-        <p>所有迷宫都在你的浏览器里生成，不会上传任何数据。</p>
-        <p>同一个种子，总会回到同一张图。</p>
+        <p>纸上漫游 · 迷宫与世界地图拼图</p>
+        <p>所有内容都在你的浏览器里生成，不会上传任何数据。</p>
       </footer>
     </div>
-
-    <p id="maze-announcer" class="sr-only" aria-live="polite"></p>
-    <div id="fireworks-layer" aria-hidden="true"></div>
-    <div id="celebration-banner" hidden>
-      <span class="celebrate-emoji" aria-hidden="true">🎉</span>
-      <strong id="celebration-title"></strong>
-      <span class="celebrate-emoji" aria-hidden="true">🎉</span>
-    </div>
-
-    <script type="module" src="./src/app.js?v=36"></script>
   </body>
 </html>

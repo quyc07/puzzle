@@ -149,7 +149,7 @@ code=$(curl -sS -o "$live_html" -w '%{http_code}' "$URL")
 echo "首页 HTTP $code"
 [[ "$code" == "200" ]] || exit 1
 
-for asset in styles.css src/app.js src/maze.js src/game.js; do
+for asset in styles.css src/app.js src/maze.js src/game.js src/puzzle-app.js src/puzzle.js src/world-data.js assets/world-preview.svg assets/maze-preview.svg; do
   asset_code=$(curl -sS -o /dev/null -w '%{http_code}' "${URL}${asset}")
   echo "$asset HTTP $asset_code"
   [[ "$asset_code" == "200" ]] || exit 1
