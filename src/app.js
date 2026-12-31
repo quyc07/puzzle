@@ -1,5 +1,5 @@
 import { COLLISION_PENALTY_MS, directionFromSwipe, remainingTime, timeLimitForMaze, visibleCellsForFog } from "./game.js?v=9";
-import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=22";
+import { attemptMove, findPath, generateMaze, mazeToSvg, validateMaze } from "./maze.js?v=23";
 
 const shapeNames = {
   triangle: "三角形",

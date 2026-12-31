@@ -1,23 +1,27 @@
 :root {
   color-scheme: light;
-  --canvas: #f4f1e8;
-  --surface: #fffcf5;
+  --canvas: #fff5e1;
+  --surface: #fffdf6;
   --surface-raised: #ffffff;
-  --ink: #1d2b28;
-  --ink-soft: #3f4e49;
-  --muted: #596660;
-  --line: #d8d3c5;
-  --line-strong: #b7b09f;
-  --accent: #17665d;
-  --accent-strong: #0f514a;
-  --accent-soft: #e7f0ec;
-  --goal: #a84326;
-  --goal-soft: #f7e8e0;
-  --gold: #e7b85c;
-  --shadow-soft: 0 18px 52px rgba(29, 43, 40, 0.07);
-  --shadow-focus: 0 0 0 4px rgba(23, 102, 93, 0.18);
-  --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", serif;
+  --ink: #2a2444;
+  --ink-soft: #4a4368;
+  --muted: #6c6488;
+  --line: #e2d6bf;
+  --line-strong: #c5b494;
+  --accent: #0fa697;
+  --accent-strong: #0a857a;
+  --accent-soft: #d9f5ef;
+  --goal: #f25c3f;
+  --goal-soft: #ffe6de;
+  --gold: #ffc53d;
+  --sky: #56b6f5;
+  --grape: #8b7cf6;
+  --pink: #ff8fb1;
+  --lime: #a5e07c;
+  --shadow-soft: 6px 6px 0 rgba(42, 36, 68, 0.92);
+  --shadow-focus: 0 0 0 4px rgba(15, 166, 151, 0.32);
+  --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Arial Rounded MT Bold", ui-rounded, "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--canvas);
@@ -38,9 +42,12 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 92% -8%, rgba(23, 102, 93, 0.1), transparent 31rem),
-    radial-gradient(circle at -8% 54%, rgba(168, 67, 38, 0.055), transparent 25rem),
+    radial-gradient(circle at 94% -6%, rgba(255, 197, 61, 0.45), transparent 28rem),
+    radial-gradient(circle at -6% 46%, rgba(15, 166, 151, 0.16), transparent 26rem),
+    radial-gradient(circle at 82% 96%, rgba(139, 124, 246, 0.16), transparent 24rem),
+    radial-gradient(circle, rgba(42, 36, 68, 0.1) 1.1px, transparent 1.3px) 0 0 / 22px 22px,
     var(--canvas);
+  background-attachment: fixed;
 }
 
 button,
@@ -74,7 +81,7 @@ summary {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(23, 102, 93, 0.72);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -120,7 +127,8 @@ dd {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .app-shell {
@@ -223,9 +231,12 @@ h1 {
 }
 
 h1 em {
-  color: var(--accent);
-  font-style: italic;
-  font-weight: 500;
+  padding: 0 0.08em;
+  border-radius: 6px;
+  background: linear-gradient(transparent 60%, rgba(255, 197, 61, 0.9) 60%, rgba(255, 197, 61, 0.9) 95%, transparent 95%);
+  color: var(--goal);
+  font-style: normal;
+  font-weight: 800;
 }
 
 .intro-lede {
@@ -3858,5 +3869,655 @@ body.is-dragging-piece {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   纸上游乐场 · Playful sticker layer
+   奶油纸张 + 墨线描边 + 硬投影贴纸 + 糖果色
+   ============================================================ */
+
+/* ---------- 页头与导航 ---------- */
+body .site-header {
+  position: relative;
+  padding-bottom: 26px;
+}
+
+body .site-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='7' viewBox='0 0 64 7'%3E%3Cpath d='M0 4q8-4 16 0t16 0 16 0 16 0' fill='none' stroke='%232a2444' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+  background-size: auto 7px;
+  content: "";
+  pointer-events: none;
+}
+
+body .brand-mark {
+  width: 42px;
+  height: 42px;
+  padding: 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 13px;
+  background: var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+  stroke: var(--ink);
+  transform: rotate(-4deg);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body .brand:hover .brand-mark {
+  transform: rotate(6deg) scale(1.06);
+}
+
+body .brand strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 850;
+}
+
+body .brand small {
+  color: var(--muted);
+}
+
+body .site-nav {
+  gap: 4px;
+  padding: 5px;
+  border: 2.5px solid var(--ink);
+  background: var(--surface-raised);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+body .site-nav a {
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+body .site-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+body .site-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+body .header-note {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+body .skip-link {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  color: var(--gold);
+  box-shadow: 3px 3px 0 rgba(42, 36, 68, 0.35);
+}
+
+/* ---------- 小标签与标题 ---------- */
+body .kicker,
+body .section-index {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  transform: rotate(-1.4deg);
+}
+
+body .panel-heading h2,
+body .game-heading h2,
+body .section-heading h2,
+body .puzzle-panel-head h2,
+body .puzzle-tray-head h2,
+body .puzzle-tray-card h2,
+body .puzzle-settings-card h2 {
+  width: fit-content;
+  background: linear-gradient(transparent 66%, rgba(15, 166, 151, 0.26) 66%, rgba(15, 166, 151, 0.26) 96%, transparent 96%);
+  font-weight: 800;
+}
+
+body .game-card-body h3 {
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+body .intro-lede,
+body .home-lede,
+body .panel-note,
+body .section-note {
+  color: var(--muted);
+}
+
+body .intro-facts > div {
+  border-left: 2px dashed var(--line-strong);
+}
+
+body .intro-facts dt {
+  color: var(--muted);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+body .intro-facts dd {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+/* ---------- 通用贴纸面板 ---------- */
+body .control-panel,
+body .preview-panel,
+body .puzzle-board-panel,
+body .puzzle-settings-card,
+body .puzzle-tray-card {
+  border: 2.5px solid var(--ink);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+body .panel-heading {
+  border-bottom: 2px dashed var(--line-strong);
+}
+
+/* ---------- 形状选择 ---------- */
+body .shape-option {
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: 2px 2px 0 rgba(42, 36, 68, 0.16);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    background-color 160ms ease;
+}
+
+body .shape-option:hover {
+  box-shadow: 4px 5px 0 rgba(42, 36, 68, 0.24);
+  transform: translate(-2px, -3px) rotate(-1.5deg);
+}
+
+body .shape-option:has(input:checked) {
+  border-color: var(--ink);
+  background: #ffe7a3;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+body .shape-option:has(input:checked) .shape-icon {
+  --shape-fill: var(--goal);
+}
+
+body .shape-option strong {
+  font-weight: 800;
+}
+
+/* ---------- 分段控件与模式选择 ---------- */
+body .segmented-control {
+  gap: 3px;
+  padding: 5px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: #f1e5cd;
+}
+
+body .segmented-control span {
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+body .segmented-control input:checked + span {
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 2px var(--ink), 2px 2px 0 var(--ink);
+  color: var(--ink);
+}
+
+body .goal-options span,
+body .game-mode-picker span {
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: 2px 2px 0 rgba(42, 36, 68, 0.16);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    background-color 160ms ease;
+}
+
+body .goal-options label:hover span,
+body .game-mode-picker label:hover span {
+  border-color: var(--ink);
+  box-shadow: 4px 5px 0 rgba(42, 36, 68, 0.24);
+  transform: translate(-2px, -3px) rotate(-1deg);
+}
+
+body .goal-options input:checked + span,
+body .game-mode-picker input:checked + span {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+body .goal-options strong,
+body .game-mode-picker strong {
+  font-weight: 850;
+}
+
+body .toggle-row {
+  border-top: 2px dashed var(--line-strong);
+}
+
+/* ---------- 按钮 ---------- */
+body button.primary {
+  border: 2.5px solid var(--ink);
+  background: var(--gold);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 850;
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+body button.primary:hover:not(:disabled) {
+  background: #ffd35c;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+body button.primary:active:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+body button.secondary,
+body .home-quick-link.is-quiet {
+  border: 2.5px solid var(--ink);
+  background: var(--surface-raised);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+body button.secondary:hover:not(:disabled),
+body .home-quick-link.is-quiet:hover {
+  background: var(--accent-soft);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+body button.secondary:active:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+body .home-quick-link:not(.is-quiet) {
+  border: 2.5px solid var(--ink);
+  background: var(--goal);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: #fff;
+  font-weight: 850;
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease;
+}
+
+body .home-quick-link:not(.is-quiet):hover {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px) rotate(-1deg);
+}
+
+/* ---------- 首页 ---------- */
+body .home-hero-art {
+  filter: drop-shadow(0 10px 0 rgba(42, 36, 68, 0.08));
+}
+
+body .atlas-card {
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  background: var(--surface-raised);
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: rotate(-1.4deg);
+  animation: atlas-float 7s ease-in-out infinite;
+}
+
+body .atlas-card-label {
+  color: var(--ink-soft);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+body .atlas-pin {
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(42, 36, 68, 0.3);
+}
+
+body .atlas-stamp {
+  border: 2.5px solid var(--ink);
+  background: var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 850;
+  transform: rotate(6deg);
+}
+
+body .game-card {
+  border: 2.5px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
+}
+
+body .game-card:hover {
+  box-shadow: 10px 10px 0 var(--ink);
+  transform: translate(-4px, -4px) rotate(-0.5deg);
+}
+
+body .game-card-maze {
+  --card-accent: var(--accent-strong);
+  --card-soft: #d9f5ef;
+}
+
+body .game-card-maze::after {
+  border-color: rgba(15, 166, 151, 0.34);
+}
+
+body .game-card-puzzle {
+  --card-accent: #d9432a;
+  --card-soft: #ffe6de;
+}
+
+body .game-card-puzzle::after {
+  border-color: rgba(242, 92, 63, 0.34);
+}
+
+body .game-card-index {
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+body .game-card-tag {
+  color: var(--ink-soft);
+}
+
+body .game-card-visual {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--surface-raised);
+}
+
+body .game-card-visual-map {
+  background: linear-gradient(180deg, #d8f1ff, #b9e5ff);
+}
+
+body .game-card:hover .game-card-visual img {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+body .game-card-facts li {
+  border: 1.5px solid var(--ink);
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+body .game-card-cta {
+  color: var(--card-accent);
+  font-weight: 850;
+}
+
+body .home-notes article {
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--surface-raised);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+body .note-icon {
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: var(--gold);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+}
+
+body .home-notes article:nth-child(2) .note-icon {
+  background: var(--accent-soft);
+}
+
+body .home-notes article:nth-child(3) .note-icon {
+  background: #ffe0ea;
+}
+
+body .note-icon svg {
+  stroke-width: 1.9;
+}
+
+/* ---------- 迷宫页 ---------- */
+body .maze-stage {
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 4px #fff, 4px 4px 0 rgba(42, 36, 68, 0.16);
+}
+
+body .maze-preview svg {
+  border-radius: 14px;
+}
+
+body .play-summary {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--accent-soft);
+  box-shadow: 3px 3px 0 rgba(42, 36, 68, 0.2);
+}
+
+body .play-summary strong {
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+body .direction-pad button {
+  border: 2.5px solid var(--ink);
+  border-radius: 15px;
+  background: var(--surface-raised);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 900;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 140ms ease;
+}
+
+body .direction-pad button:hover {
+  background: var(--gold);
+}
+
+body .direction-pad button:active {
+  box-shadow: 0 0 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+body .legend span {
+  font-weight: 700;
+}
+
+body #fireworks-layer {
+  pointer-events: none;
+}
+
+body #celebration-banner {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+}
+
+body #celebration-banner strong {
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+/* ---------- 拼图页 ---------- */
+body .map-frame {
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  background: linear-gradient(140deg, #3b3360, #564b86);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+body .map-frame::before {
+  border: 2px dashed rgba(255, 253, 246, 0.34);
+  border-radius: 16px;
+}
+
+body #world-board .map-grid path {
+  stroke: rgba(255, 253, 246, 0.55);
+}
+
+body #world-board .map-grid .map-equator {
+  stroke: rgba(42, 36, 68, 0.32);
+}
+
+body #world-board .map-ghost path {
+  fill: #f4ead2;
+  stroke: #d8c7a4;
+  opacity: 0.92;
+}
+
+body #world-board .map-target-hint path {
+  fill: rgba(255, 197, 61, 0.32);
+  stroke: var(--goal);
+}
+
+body .puzzle-piece {
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: 2px 2px 0 rgba(42, 36, 68, 0.2);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+body .puzzle-piece:hover:not(:disabled) {
+  border-color: var(--ink);
+  box-shadow: 4px 5px 0 rgba(42, 36, 68, 0.3);
+  transform: translate(-2px, -3px) rotate(-1.2deg);
+}
+
+body .puzzle-piece.is-selected,
+body .puzzle-piece[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #ffe7a3;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+body .piece-number {
+  font-family: var(--font-display);
+  font-weight: 850;
+}
+
+body .piece-tray {
+  border: 2px dashed var(--line-strong);
+  border-radius: 18px;
+  background: #fff7e6;
+}
+
+body .tray-count {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+body .progress-track {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+
+body .progress-fill {
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--goal) 0 9px,
+    var(--gold) 9px 18px
+  );
+}
+
+body .puzzle-complete {
+  border-radius: 18px;
+  background: rgba(255, 245, 225, 0.84);
+}
+
+body .puzzle-complete-card {
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  background: var(--surface-raised);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+body .puzzle-complete-card h2 {
+  font-weight: 850;
+}
+
+body .puzzle-confetti-bit {
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+}
+
+/* ---------- 页脚 ---------- */
+body .site-footer {
+  border-top: 2px dashed var(--line-strong);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- 动效 ---------- */
+@keyframes atlas-float {
+  0%,
+  100% {
+    transform: rotate(-1.4deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-0.6deg) translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .atlas-card {
+    animation: none;
+  }
+
+  body .game-card:hover,
+  body .shape-option:hover,
+  body .puzzle-piece:hover:not(:disabled) {
+    transform: none;
   }
 }

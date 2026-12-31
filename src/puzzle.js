@@ -17,22 +17,22 @@ export const DIFFICULTY_PIECE_COUNTS = {
 export const MAJOR_COUNTRY_IDS = ["CHN", "USA", "RUS", "CAN", "BRA", "AUS", "IND", "JPN", "GBR", "FRA", "DEU"];
 
 export const PIECE_PALETTE = [
-  "#2f7f76",
-  "#c66b4b",
-  "#d9a441",
-  "#6f8f4e",
-  "#4e78a6",
-  "#9a6aa6",
-  "#bf7f52",
-  "#4da3a8",
-  "#8b9b53",
-  "#c85c64",
-  "#7e6db0",
-  "#3e9374",
-  "#d48a3d",
-  "#5f83b8",
-  "#b05c8a",
-  "#7a9a6b",
+  "#0fa697",
+  "#f25c3f",
+  "#ffc53d",
+  "#56b6f5",
+  "#8b7cf6",
+  "#ff8fb1",
+  "#a5e07c",
+  "#f78d3f",
+  "#2fb3c9",
+  "#e2578f",
+  "#6c8ef5",
+  "#3fbf8f",
+  "#f6b93b",
+  "#7a6bf0",
+  "#ef6f8f",
+  "#5cc8a0",
 ];
 
 const CONTINENT_ORDER = ["North America", "South America", "Europe", "Africa", "Asia", "Oceania"];

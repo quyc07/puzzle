@@ -4,7 +4,7 @@ import {
   getAllCountries,
   pieceContainsPoint,
   pieceViewBox,
-} from "./puzzle.js?v=1";
+} from "./puzzle.js?v=2";
 
 const COUNTRIES = getAllCountries();
 
